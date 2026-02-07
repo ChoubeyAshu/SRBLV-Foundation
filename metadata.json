@@ -1,0 +1,8 @@
+
+{
+  "name": "Shri SRLBV Foundation",
+  "description": "A modern, responsive NGO/Charitable Foundation website focused on education, social welfare, and community development. Includes a full CMS admin dashboard.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

@@ -39,7 +39,6 @@ import AdminLogin from './pages/Admin/Login';
 import Legal from './pages/Legal';
 
 // --- Auth Guard ---
-// Added optional children type to resolve "missing children" error on line 92
 const ProtectedRoute = ({ children }: { children?: React.ReactNode }) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   
@@ -48,7 +47,7 @@ const ProtectedRoute = ({ children }: { children?: React.ReactNode }) => {
     setIsAuthenticated(auth === 'true');
   }, []);
 
-  if (isAuthenticated === null) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  if (isAuthenticated === null) return <div className="min-h-screen flex items-center justify-center dark:bg-slate-900 dark:text-white">Loading...</div>;
   return isAuthenticated ? <>{children}</> : <Navigate to="/admin/login" />;
 };
 
@@ -69,10 +68,14 @@ const App: React.FC = () => {
 
   useEffect(() => {
     localStorage.setItem('srlbv_theme', theme);
+    const htmlElement = document.documentElement;
+    
     if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
+      htmlElement.classList.add('dark');
+      htmlElement.classList.remove('light');
     } else {
-      document.documentElement.classList.remove('dark');
+      htmlElement.classList.remove('dark');
+      htmlElement.classList.add('light');
     }
   }, [theme]);
 
@@ -86,7 +89,7 @@ const App: React.FC = () => {
     <CMSContext.Provider value={{ data, updateData, theme, toggleTheme }}>
       <Router>
         <ScrollToTop />
-        <div className={`min-h-screen transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}`}>
+        <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
           <Routes>
             {/* Admin Routes (No Layout) */}
             <Route path="/admin/login" element={<AdminLogin />} />
@@ -96,7 +99,7 @@ const App: React.FC = () => {
             <Route path="/*" element={
               <>
                 <Navbar />
-                <main className="pt-20">
+                <div className="pt-20">
                   <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/about" element={<About />} />
@@ -107,13 +110,13 @@ const App: React.FC = () => {
                     <Route path="/blog" element={<Blog />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/legal" element={<Legal />} />
-                    <Route path="*" element={<div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
-                      <h1 className="text-6xl font-bold mb-4">404</h1>
-                      <p className="text-xl text-slate-500 mb-8">Page not found.</p>
+                    <Route path="*" element={<div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4 dark:bg-slate-900">
+                      <h1 className="text-6xl font-bold mb-4 dark:text-white">404</h1>
+                      <p className="text-xl text-slate-500 dark:text-slate-400 mb-8">Page not found.</p>
                       <a href="/" className="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">Go Home</a>
                     </div>} />
                   </Routes>
-                </main>
+                </div>
                 <Footer />
               </>
             } />

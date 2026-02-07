@@ -12,7 +12,9 @@ import {
   Menu,
   Save,
   Trash2,
-  Plus
+  Plus,
+  Upload,
+  Code
 } from 'lucide-react';
 
 // --- Sub-Components ---
@@ -36,8 +38,11 @@ const DashboardOverview: React.FC = () => {
       </div>
       
       <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border dark:border-slate-700">
-        <h3 className="text-xl font-bold mb-6 dark:text-white">Recent Updates</h3>
-        <p className="text-slate-500 italic">No recent system logs available.</p>
+        <h3 className="text-xl font-bold mb-6 dark:text-white">System Status</h3>
+        <p className="text-slate-500">CMS Version 1.0.0 - Developed for Shri SRLBV Foundation.</p>
+        <p className="text-slate-400 text-xs mt-4 flex items-center">
+          <Code size={12} className="mr-1" /> Dev Credit: Ashutosh Choubey
+        </p>
       </div>
     </div>
   );
@@ -55,8 +60,36 @@ const SettingsEditor: React.FC = () => {
 
   return (
     <form onSubmit={handleSubmit} className="max-w-4xl space-y-8 bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border dark:border-slate-700">
-      <h3 className="text-xl font-bold dark:text-white mb-6">Global Site Settings</h3>
+      <div className="flex justify-between items-center mb-6">
+        <h3 className="text-xl font-bold dark:text-white">Global Site Settings</h3>
+        <div className="flex items-center space-x-4">
+          <div className="text-right">
+             <p className="text-xs text-slate-500 font-bold uppercase">Logo Preview</p>
+          </div>
+          <div className="w-12 h-12 bg-slate-100 dark:bg-slate-900 rounded-lg flex items-center justify-center border dark:border-slate-700 overflow-hidden">
+             {formData.logoUrl ? (
+               <img src={formData.logoUrl} alt="Preview" className="w-full h-full object-contain" />
+             ) : (
+               <span className="text-xs text-slate-400">None</span>
+             )}
+          </div>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="md:col-span-2">
+          <label className="block text-sm font-bold text-slate-600 dark:text-slate-400 mb-2">Logo URL</label>
+          <div className="flex space-x-2">
+            <input 
+              type="text" 
+              placeholder="https://example.com/logo.png"
+              value={formData.logoUrl}
+              onChange={(e) => setFormData({...formData, logoUrl: e.target.value})}
+              className="flex-grow bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-3 dark:text-white"
+            />
+          </div>
+          <p className="text-[10px] text-slate-500 mt-1">Changing this URL will update the logo across the entire website instantly.</p>
+        </div>
         <div>
           <label className="block text-sm font-bold text-slate-600 dark:text-slate-400 mb-2">Foundation Name</label>
           <input 
@@ -136,7 +169,7 @@ const ContentManager: React.FC<{ type: 'programs' | 'blog' | 'gallery' }> = ({ t
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {items.map(item => (
-          <div key={item.id} className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm border dark:border-slate-700 flex flex-col">
+          <div key={item.id} className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm border dark:border-slate-700 flex flex-col h-full">
             <img src={item.image || item.url} className="h-40 w-full object-cover" />
             <div className="p-4 flex-grow">
               <h4 className="font-bold mb-2 dark:text-white truncate">{item.title || item.caption}</h4>
@@ -156,7 +189,7 @@ const ContentManager: React.FC<{ type: 'programs' | 'blog' | 'gallery' }> = ({ t
 const AdminDashboard: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { theme, toggleTheme } = useCMS();
+  const { data, theme, toggleTheme } = useCMS();
 
   const handleLogout = () => {
     localStorage.removeItem('srlbv_auth');
@@ -177,8 +210,12 @@ const AdminDashboard: React.FC = () => {
       <aside className="w-64 bg-white dark:bg-slate-800 border-r dark:border-slate-700 flex flex-col hidden lg:flex">
         <div className="p-6 border-b dark:border-slate-700">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center text-white font-bold">S</div>
-            <span className="font-bold text-lg dark:text-white">Admin Panel</span>
+            {data.settings.logoUrl ? (
+               <img src={data.settings.logoUrl} alt="Logo" className="w-10 h-10 object-contain rounded-lg bg-slate-100 dark:bg-slate-900 p-1" />
+            ) : (
+               <div className="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center text-white font-bold">S</div>
+            )}
+            <span className="font-bold text-lg dark:text-white">Admin Portal</span>
           </div>
         </div>
         <nav className="flex-grow p-4 space-y-2">
@@ -209,6 +246,9 @@ const AdminDashboard: React.FC = () => {
             <LogOut size={20} />
             <span>Logout</span>
           </button>
+          <div className="px-4 py-2 text-[10px] text-slate-400 text-center border-t dark:border-slate-700 pt-4 mt-2">
+            Developed by Ashutosh Choubey
+          </div>
         </div>
       </aside>
 

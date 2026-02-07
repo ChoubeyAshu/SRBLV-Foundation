@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useCMS } from '../App';
-import { Facebook, Instagram, Youtube, Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
+import { Facebook, Instagram, Youtube, Mail, Phone, MapPin, ArrowRight, Code } from 'lucide-react';
 
 const Footer: React.FC = () => {
   const { data } = useCMS();
@@ -14,8 +14,16 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand */}
           <div className="space-y-6">
-            <Link to="/" className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">S</div>
+            <Link to="/" className="flex items-center space-x-3">
+              {data.settings.logoUrl ? (
+                <img 
+                  src={data.settings.logoUrl} 
+                  alt={data.settings.name} 
+                  className="w-12 h-12 object-contain rounded-lg bg-white/10 p-1"
+                />
+              ) : (
+                <div className="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">S</div>
+              )}
               <span className="font-bold text-xl text-white tracking-tight">{data.settings.name}</span>
             </Link>
             <p className="text-slate-400 leading-relaxed">
@@ -23,13 +31,13 @@ const Footer: React.FC = () => {
               social welfare, and community empowerment.
             </p>
             <div className="flex space-x-4">
-              <a href={data.settings.socials.facebook} className="p-2 bg-slate-800 rounded-full hover:bg-purple-600 transition text-white">
+              <a href={data.settings.socials.facebook} target="_blank" rel="noopener noreferrer" className="p-2 bg-slate-800 rounded-full hover:bg-purple-600 transition text-white">
                 <Facebook size={20} />
               </a>
-              <a href={data.settings.socials.instagram} className="p-2 bg-slate-800 rounded-full hover:bg-purple-600 transition text-white">
+              <a href={data.settings.socials.instagram} target="_blank" rel="noopener noreferrer" className="p-2 bg-slate-800 rounded-full hover:bg-purple-600 transition text-white">
                 <Instagram size={20} />
               </a>
-              <a href={data.settings.socials.youtube} className="p-2 bg-slate-800 rounded-full hover:bg-purple-600 transition text-white">
+              <a href={data.settings.socials.youtube} target="_blank" rel="noopener noreferrer" className="p-2 bg-slate-800 rounded-full hover:bg-purple-600 transition text-white">
                 <Youtube size={20} />
               </a>
             </div>
@@ -86,7 +94,13 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 space-y-4 md:space-y-0">
-          <p>© {currentYear} {data.settings.name}. All rights reserved.</p>
+          <div className="flex flex-col space-y-1">
+            <p>© {currentYear} {data.settings.name}. All rights reserved.</p>
+            <p className="flex items-center text-slate-600">
+              <Code size={14} className="mr-1" /> 
+              Designed & Developed by <span className="text-purple-400 font-bold ml-1">Ashutosh Choubey</span>
+            </p>
+          </div>
           <div className="flex space-x-6">
             <Link to="/legal" className="hover:text-white transition">Privacy Policy</Link>
             <Link to="/legal" className="hover:text-white transition">Terms & Conditions</Link>

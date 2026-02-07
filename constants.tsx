@@ -7,9 +7,11 @@ export const INITIAL_CMS_DATA: CMSData = {
     tagline: "Serving Humanity, Building Hope",
     primaryColor: "#6B21A8", // Purple-800
     secondaryColor: "#F59E0B", // Amber-500
-    logoUrl: "https://picsum.photos/seed/logo/200/200",
-    email: "contact@ashutosh.com",
-    phone: "+91 7564097137",
+    // Using a placeholder that represents the uploaded image structure. 
+    // The user can update this URL in the Admin Panel.
+    logoUrl: "https://drive.google.com/file/d/11MfpH82QKe8AbEN7KmTu3DtLG3TpzIWO/view?usp=share_link", 
+    email: "contact@shrisrlbv.org",
+    phone: "+91 98765 43210",
     address: "123, Grace Villa, Social Park, New Delhi, India",
     socials: {
       facebook: "https://facebook.com/shrisrlbv",

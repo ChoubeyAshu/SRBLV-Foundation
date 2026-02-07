@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useCMS } from '../App';
 import { Menu, X, Heart, Sun, Moon } from 'lucide-react';
 
+
 const Navbar: React.FC = () => {
   const { data, theme, toggleTheme } = useCMS();
   const [isOpen, setIsOpen] = useState(false);
@@ -31,9 +32,14 @@ const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-purple-700 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg">
-              <img src="../Assets/logo.jpeg" alt="" />
-            </div>
+          <div className="w-10 h-10 rounded-full overflow-hidden shadow-lg">
+  <img
+    src={data.settings.logoUrl}
+    alt={data.settings.name}
+    className="w-full h-full object-cover"
+  />
+</div>
+
             <div className="hidden sm:block">
               <span className={`block font-bold text-lg leading-tight ${scrolled || theme === 'dark' ? 'text-slate-900 dark:text-white' : 'text-white'}`}>
                 {data.settings.name}
